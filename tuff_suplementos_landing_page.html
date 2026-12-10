@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça creatina, whey protein, BCAA e pré-treino. Tire dúvidas sobre suplementação com a Tuff Suplementos.">
+  <meta name="theme-color" content="#101010">
+  <title>Tuff Suplementos | Informação que fortalece</title>
+  <style>
+    :root{
+      --bg:#0c0d0f;--surface:#15171a;--surface2:#1d2024;--text:#f5f5f5;
+      --muted:#a7abb2;--accent:#e33b42;--accent2:#ff555b;--line:#2b2e33;
+      --max:1160px;--radius:20px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{border-bottom:1px solid var(--line);background:rgba(12,13,15,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:950;letter-spacing:.08em;font-size:1.25rem}
+    .brand span{color:var(--accent)}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#d2d4d8;font-size:.93rem}
+    .navlinks a:hover{color:#fff}
+    .menu-btn{display:none;background:none;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;font-weight:800;border:1px solid transparent;transition:.2s;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+    .btn-outline{border-color:#555a62;color:white;background:transparent}
+    .btn-outline:hover{border-color:#fff}
+    .hero{padding:86px 0 76px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,rgba(227,59,66,.18),transparent 38%),linear-gradient(135deg,#101114,#0c0d0f 65%)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+    .eyebrow{color:#ff777c;text-transform:uppercase;letter-spacing:.17em;font-size:.76rem;font-weight:900}
+    h1{font-size:clamp(2.7rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.055em;margin:17px 0 22px;max-width:720px}
+    h1 em{font-style:normal;color:var(--accent)}
+    .hero p{color:#b9bdc4;max-width:570px;font-size:1.08rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .hero-art{min-height:390px;border:1px solid #33373e;border-radius:28px;background:linear-gradient(145deg,#272a30,#111316);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:26px}
+    .hero-art:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:rgba(227,59,66,.18);filter:blur(45px)}
+    .product-stack{position:relative;display:flex;align-items:end;gap:13px;transform:rotate(-5deg)}
+    .jar{width:112px;height:190px;border-radius:17px 17px 24px 24px;background:linear-gradient(90deg,#24272c,#555b63 45%,#1d2024);border:1px solid #737982;box-shadow:0 22px 38px #0009;position:relative}
+    .jar:before{content:"";position:absolute;top:-13px;left:8px;right:8px;height:19px;border-radius:7px;background:#282b30;border:1px solid #666}
+    .jar:after{content:"TUFF";position:absolute;top:67px;left:0;right:0;text-align:center;font-size:1.2rem;font-weight:1000;letter-spacing:.1em;color:#fff}
+    .jar small{position:absolute;top:96px;left:0;right:0;text-align:center;color:#ff777c;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+    .jar:nth-child(2){height:220px;width:126px;background:linear-gradient(90deg,#191b1f,#353a41 48%,#17191c)}
+    .jar:nth-child(3){height:165px;width:100px}
+    .hero-note{position:absolute;bottom:18px;left:22px;color:#aeb3bb;font-size:.72rem}
+    section{padding:78px 0}
+    .section-head{max-width:690px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.04em;margin:9px 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .product-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-height:250px;display:flex;flex-direction:column;transition:.22s}
+    .product-card:hover{transform:translateY(-5px);border-color:#6b3539}
+    .product-icon{width:48px;height:48px;border-radius:14px;background:rgba(227,59,66,.13);display:grid;place-items:center;color:#ff777c;font-size:1.45rem;margin-bottom:24px}
+    .product-card h3{font-size:1.22rem;margin:0 0 8px}
+    .product-card p{color:var(--muted);font-size:.91rem;margin:0 0 18px}
+    .text-link{color:#ff777c;font-weight:800;font-size:.9rem;margin-top:auto}
+    .info-band{background:#15171a;border-block:1px solid var(--line)}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .info-grid h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:10px 0}
+    .info-grid p{color:var(--muted)}
+    .info-points{display:grid;gap:13px}
+    .point{display:flex;gap:13px;align-items:flex-start;background:#1c1f23;padding:15px;border-radius:14px;border:1px solid var(--line)}
+    .check{color:#ff777c;font-weight:900}
+    .faq-list{display:grid;gap:11px;max-width:850px}
+    .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .faq-question{width:100%;padding:18px 20px;background:none;border:0;color:#fff;text-align:left;display:flex;justify-content:space-between;gap:20px;font-weight:800;cursor:pointer}
+    .faq-question span:last-child{color:#ff777c;font-size:1.25rem}
+    .faq-answer{display:none;padding:0 20px 19px;color:#b9bdc4;font-size:.95rem}
+    .faq-item.open .faq-answer{display:block}
+    .faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+    .contact{background:linear-gradient(120deg,rgba(227,59,66,.16),transparent 65%),#15171a;border:1px solid #463034;border-radius:26px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .contact h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin:0 0 10px}
+    .contact p{color:var(--muted);margin:0}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:#969ba3;font-size:.85rem}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .disclaimer{font-size:.78rem;color:#8e949d;margin-top:16px;max-width:900px}
+    @media(max-width:850px){.hero-grid,.info-grid{grid-template-columns:1fr}.hero-art{min-height:310px}.products{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#121417;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menu-btn{display:block}.nav .btn{display:none}}
+    @media(max-width:560px){.container{width:min(100% - 28px,var(--max))}.hero{padding:62px 0 52px}.hero-art{min-height:260px}.jar{transform:scale(.83);margin-inline:-8px}.products{grid-template-columns:1fr}.contact{padding:25px;align-items:flex-start;flex-direction:column}section{padding:60px 0}.nav{height:68px}.navlinks{top:68px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio">TUFF<span>.</span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#suplementos">Suplementos</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas frequentes</a><a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-primary" href="#contato">Fale com a loja</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">TUFF SUPLEMENTOS • GUIA INFORMATIVO</div>
+          <h1>Mais informação.<br><em>Melhores escolhas.</em></h1>
+          <p>Conheça alguns dos suplementos mais procurados, entenda suas características e encontre respostas para dúvidas comuns em um só lugar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#suplementos">Explorar suplementos <span>→</span></a>
+            <a class="btn btn-outline" href="#faq">Ver perguntas frequentes</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de potes de suplementos">
+          <div class="product-stack"><div class="jar"><small>CREATINA</small></div><div class="jar"><small>WHEY PROTEIN</small></div><div class="jar"><small>PRÉ-TREINO</small></div></div>
+          <div class="hero-note">Conhecimento para uma escolha consciente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="suplementos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">GUIA DE SUPLEMENTAÇÃO</div>
+          <h2>Conheça os suplementos</h2>
+          <p>Informações introdutórias sobre quatro categorias populares. Consulte sempre o rótulo e as orientações do fabricante para conhecer cada produto específico.</p>
+        </div>
+        <div class="products">
+          <article class="product-card"><div class="product-icon">✦</div><h3>Creatina</h3><p>Entenda o que é a creatina, como ela participa do fornecimento de energia muscular e quais informações observar no rótulo.</p><a class="text-link" href="#faq">Ver dúvidas frequentes →</a></article>
+          <article class="product-card"><div class="product-icon">◈</div><h3>Whey Protein</h3><p>Conheça a proteína do soro do leite e as diferenças gerais entre versões concentrada, isolada e hidrolisada.</p><a class="text-link" href="#faq">Ver dúvidas frequentes →</a></article>
+          <article class="product-card"><div class="product-icon">⌁</div><h3>BCAA</h3><p>Saiba o que significa a sigla BCAA e conheça os três aminoácidos de cadeia ramificada.</p><a class="text-link" href="#faq">Ver dúvidas frequentes →</a></article>
+          <article class="product-card"><div class="product-icon">⚡</div><h3>Pré-treino</h3><p>Veja o que costuma compor esses produtos e por que é importante conferir ingredientes e quantidade de estimulantes.</p><a class="text-link" href="#faq">Ver dúvidas frequentes →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-band" id="sobre">
+      <div class="container info-grid">
+        <div>
+          <div class="eyebrow">INFORMAÇÃO COM RESPONSABILIDADE</div>
+          <h2>Conhecer o produto também faz parte da escolha.</h2>
+          <p>Suplementos possuem composições e finalidades diferentes. Antes de escolher, confira a lista de ingredientes, a tabela nutricional, as advertências e as orientações do fabricante.</p>
+        </div>
+        <div class="info-points">
+          <div class="point"><span class="check">✓</span><div><strong>Leia o rótulo</strong><br><span style="color:#a7abb2">Confira ingredientes, porção e informações nutricionais.</span></div></div>
+          <div class="point"><span class="check">✓</span><div><strong>Compare a composição</strong><br><span style="color:#a7abb2">Produtos da mesma categoria podem ter fórmulas diferentes.</span></div></div>
+          <div class="point"><span class="check">✓</span><div><strong>Busque orientação qualificada</strong><br><span style="color:#a7abb2">Necessidades individuais devem ser avaliadas por profissional habilitado.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ • PERGUNTAS FREQUENTES</div>
+          <h2>Tire suas dúvidas</h2>
+          <p>Respostas gerais para ajudar você a entender melhor os produtos. Elas não substituem orientação individualizada.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>O que é creatina?</span><span>＋</span></button><div class="faq-answer">A creatina é um composto produzido pelo organismo e também encontrado em alimentos como carnes e peixes. Ela participa do sistema de fornecimento rápido de energia às células, especialmente durante esforços curtos e intensos. A forma monohidratada é uma das mais estudadas.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Qual é a diferença entre whey concentrado e isolado?</span><span>＋</span></button><div class="faq-answer">Ambos são proteínas derivadas do soro do leite. Em geral, o whey isolado passa por maior filtragem e tende a apresentar maior proporção de proteína e menos lactose e outros componentes por porção. A composição exata varia conforme o fabricante; confira a tabela nutricional.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>O que significa BCAA?</span><span>＋</span></button><div class="faq-answer">BCAA é a sigla em inglês para aminoácidos de cadeia ramificada: leucina, isoleucina e valina. Eles são aminoácidos essenciais, ou seja, precisam ser obtidos pela alimentação. Verifique a composição e a quantidade por porção no rótulo.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>O que é um pré-treino?</span><span>＋</span></button><div class="faq-answer">É uma categoria de produtos formulados para serem consumidos antes do exercício. As fórmulas variam bastante e podem incluir cafeína e outros ingredientes. Leia atentamente o rótulo, observe as advertências e considere que estimulantes podem não ser adequados para todas as pessoas.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Todo suplemento é indicado para qualquer pessoa?</span><span>＋</span></button><div class="faq-answer">Não. A adequação depende de fatores individuais, alimentação, rotina, condições de saúde, medicamentos e composição do produto. Em caso de dúvida, procure um nutricionista ou outro profissional de saúde habilitado.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Como saber a quantidade de proteína de um whey?</span><span>＋</span></button><div class="faq-answer">Consulte a tabela nutricional do produto e observe a quantidade de proteína por porção, o tamanho da porção e os demais ingredientes. Não compare apenas o nome ou a frente da embalagem: as fórmulas podem variar entre marcas e sabores.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="contact">
+          <div><div class="eyebrow">FALE COM A TUFF</div><h2>Ficou com alguma dúvida?</h2><p>Entre em contato com a loja para consultar produtos, disponibilidade e informações comerciais.</p></div>
+          <div class="contact-actions">
+            <!-- SUBSTITUIR os links abaixo pelos contatos oficiais da empresa -->
+            <a class="btn btn-primary" href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp ↗</a>
+            <a class="btn btn-outline" href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row"><strong class="brand">TUFF<span>.</span> SUPLEMENTOS</strong><span>© <span id="year"></span> Tuff Suplementos</span></div>
+      <p class="disclaimer">Conteúdo educativo e informativo. Não constitui recomendação de uso, prescrição, diagnóstico ou orientação nutricional individual. Características, composição, advertências e instruções de uso devem ser verificadas no rótulo e nos materiais oficiais de cada fabricante. Consulte profissional habilitado para orientação individual.</p>
+      <p class="disclaimer">Esta página é um protótipo inicial. Confirme com a empresa os dados comerciais, canais oficiais, produtos disponíveis e informações específicas antes de publicar.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navlinks').classList.toggle('show');
+    });
+    document.querySelectorAll('#navlinks a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navlinks').classList.remove('show');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
