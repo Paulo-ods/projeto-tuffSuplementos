@@ -340,149 +340,216 @@
       transform: scale(1.04);
     }
 
-    .vitrine-section {
-  padding: 80px 0;
-  background: radial-gradient(circle at top, #18181b 0%, #09090b 100%);
-  overflow: hidden;
-  position: relative;
-}
-
-.vitrine-header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 48px;
-  padding: 0 20px;
-}
-
-.vitrine-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #ff4d00;
-  background: rgba(255, 77, 0, 0.12);
-  border: 1px solid rgba(255, 77, 0, 0.35);
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-}
-
-.vitrine-header h2 {
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: #ffffff;
-  margin-bottom: 10px;
-}
-
-.vitrine-header p {
-  color: #a1a1aa;
-  font-size: 1rem;
-}
-
-/* Máscara lateral suave para entrada/saída dos cards */
-.marquee-wrapper {
-  width: 100%;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  gap: 24px;
-  width: max-content;
-  animation: scrollVitrine 28s linear infinite;
-}
-
-/* Pausa ao passar o mouse para facilitar o clique */
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.vitrine-card {
-  width: 280px;
-  background: linear-gradient(160deg, #16161a 0%, #0f0f12 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.vitrine-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  border-color: #ff4d00;
-  box-shadow: 0 18px 36px rgba(255, 77, 0, 0.18);
-}
-
-.tag-destaque {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  background: #ff4d00;
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-.vitrine-card img {
-  height: 170px;
-  width: auto;
-  object-fit: contain;
-  margin: 18px 0 16px;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65));
-  transition: transform 0.35s ease;
-}
-
-.vitrine-card:hover img {
-  transform: scale(1.08) rotate(-2deg);
-}
-
-.vitrine-card h3 {
-  color: #fff;
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-
-.vitrine-card p {
-  color: #a1a1aa;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  margin-bottom: 20px;
-}
-
-.btn-vitrine {
-  margin-top: auto;
-  width: 100%;
-  padding: 11px 16px;
-  border-radius: 10px;
-  background: #ff4d00;
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: background 0.25s ease;
-}
-
-.btn-vitrine:hover {
-  background: #e04300;
-}
-
-@keyframes scrollVitrine {
-  0% {
-    transform: translateX(0);
+  .vitrine-section {
+    padding: 80px 24px;
+    background: radial-gradient(circle at top, #18181b 0%, #09090b 100%);
   }
-  100% {
-    transform: translateX(-50%);
+
+  .vitrine-container {
+    max-width: 1220px;
+    margin: 0 auto;
   }
-}
+
+  .vitrine-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+  }
+
+  .vitrine-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ff4d00;
+    background: rgba(255, 77, 0, 0.12);
+    border: 1px solid rgba(255, 77, 0, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .vitrine-header h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .vitrine-header p {
+    color: #a1a1aa;
+    font-size: 1rem;
+  }
+
+  .carousel-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .carousel-viewport {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    width: 100%;
+    padding: 12px 4px;
+  }
+
+  .carousel-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 72px) / 4); /* 4 cards perfeitos no desktop */
+    gap: 24px;
+  }
+
+  .vitrine-card {
+    scroll-snap-align: start;
+    background: linear-gradient(160deg, #16161a 0%, #0f0f12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .vitrine-card:hover {
+    transform: translateY(-6px);
+    border-color: #ff4d00;
+    box-shadow: 0 14px 28px rgba(255, 77, 0, 0.16);
+  }
+
+  .tag-destaque {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    background: #ff4d00;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .card-img-wrap {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px 0 14px;
+  }
+
+  .card-img-wrap img {
+    max-height: 170px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+    transition: transform 0.3s ease;
+  }
+
+  .vitrine-card:hover .card-img-wrap img {
+    transform: scale(1.06);
+  }
+
+  .vitrine-card h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .vitrine-card p {
+    color: #a1a1aa;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-bottom: 20px;
+  }
+
+  .btn-vitrine {
+    margin-top: auto;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #ff4d00;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.25s ease;
+  }
+
+  .btn-vitrine:hover {
+    background: #e04300;
+  }
+
+  .carousel-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(24, 24, 27, 0.9);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .carousel-btn:hover {
+    background: #ff4d00;
+    border-color: #ff4d00;
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .carousel-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .carousel-dot.active {
+    width: 26px;
+    background: #ff4d00;
+  }
+
+  /* Responsivo */
+  @media (max-width: 1024px) {
+    .carousel-track {
+      grid-auto-columns: calc((100% - 24px) / 2); /* 2 cards no tablet */
+    }
+  }
+
+  @media (max-width: 640px) {
+    .carousel-track {
+      grid-auto-columns: 100%; /* 1 card cheio no celular */
+    }
+    .carousel-btn {
+      display: none; /* No celular, usuário desliza com o dedo */
+    }
+  }
   </style>
 </head>
 <body>
@@ -607,86 +674,104 @@
       </div>
     </section>
 
-    <!-- <section id="vitrine-destaque" class="vitrine-section">
-      <div class="vitrine-header">
-        <span class="vitrine-badge">LINHA COMPLETA DARK LAB</span>
-        <h2>EXPLORE OS MAIS PEDIDOS</h2>
-        <p>Escolha seu combo de performance e peça direto no WhatsApp</p>
-      </div>
-
-      <div class="marquee-wrapper">
-        <div class="marquee-track"> -->
-          <!-- ITEM 1 -->
-          <!-- <article class="vitrine-card">
-            <span class="tag-destaque">TOP 1 VENDAS</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/creatina-300g-dark-lab.png" alt="Creatina Pura Dark Lab">
-            <h3>Creatina Pura 300g</h3>
-            <p>Força explosiva e recuperação muscular máxima.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20na%20Creatina%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article> -->
-
-          <!-- ITEM 2 (Com a foto real que você atualizou) -->
-          <!-- <article class="vitrine-card">
-            <span class="tag-destaque">RECUPERAÇÃO</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/bcaa-60caps-36g-dark-lab-1.png?v=1763989107" alt="BCAA 60 Cápsulas Dark Lab">
-            <h3>BCAA 60 Cápsulas</h3>
-            <p>Aminoácidos essenciais para evitar fadiga pós-treino.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20BCAA%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article> -->
-
-          <!-- ITEM 3 -->
-          <!-- <article class="vitrine-card">
-            <span class="tag-destaque">MASSA MAGRA</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/whey-protein-concentrado-900g-dark-lab.png" alt="Whey Protein Dark Lab">
-            <h3>100% Whey Protein</h3>
-            <p>Alta concentração proteica com absorção rápida.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Whey%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article> -->
-
-          <!-- ITEM 4 -->
-          <!-- <article class="vitrine-card">
-            <span class="tag-destaque">ENERGIA EXTREMA</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/pre-treino-venom-300g-dark-lab.png" alt="Pré-Treino Dark Lab">
-            <h3>Pré-Treino Venom</h3>
-            <p>Foco mental, vasodilatação e intensidade máxima.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Pré-Treino%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article> -->
-
-          <!-- DUPLICAÇÃO PARA LOOP INFINITO SEM CORTE -->
-          <!-- <article class="vitrine-card" aria-hidden="true">
-            <span class="tag-destaque">TOP 1 VENDAS</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/creatina-300g-dark-lab.png" alt="">
-            <h3>Creatina Pura 300g</h3>
-            <p>Força explosiva e recuperação muscular máxima.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20na%20Creatina%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article>
-
-          <article class="vitrine-card" aria-hidden="true">
-            <span class="tag-destaque">RECUPERAÇÃO</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/bcaa-60caps-36g-dark-lab-1.png?v=1763989107" alt="">
-            <h3>BCAA 60 Cápsulas</h3>
-            <p>Aminoácidos essenciais para evitar fadiga pós-treino.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20BCAA%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article>
-
-          <article class="vitrine-card" aria-hidden="true">
-            <span class="tag-destaque">MASSA MAGRA</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/whey-protein-concentrado-900g-dark-lab.png" alt="">
-            <h3>100% Whey Protein</h3>
-            <p>Alta concentração proteica com absorção rápida.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Whey%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article>
-
-          <article class="vitrine-card" aria-hidden="true">
-            <span class="tag-destaque">ENERGIA EXTREMA</span>
-            <img src="https://darklabsuplementos.com.br/cdn/shop/files/pre-treino-venom-300g-dark-lab.png" alt="">
-            <h3>Pré-Treino Venom</h3>
-            <p>Foco mental, vasodilatação e intensidade máxima.</p>
-            <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Pré-Treino%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
-          </article>
+    <section id="vitrine-destaque" class="vitrine-section">
+      <div class="vitrine-container">
+        <div class="vitrine-header">
+          <span class="vitrine-badge">LINHA COMPLETA DARK LAB</span>
+          <h2>EXPLORE OS MAIS PEDIDOS</h2>
+          <p>Escolha seu combo de performance e peça direto no WhatsApp</p>
         </div>
+
+        <div class="carousel-box">
+          <button class="carousel-btn prev" id="btnPrev" aria-label="Produto anterior">&#10094;</button>
+
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- ITEM 1 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">TOP 1 VENDAS</span>
+                <div class="card-img-wrap">
+                  <img src="https://darklabsuplementos.com.br/cdn/shop/files/CREATINA_300g_SELO.png?v=1787665504" alt="Creatina Pura 300g Dark Lab" loading="lazy">
+                </div>
+                <h3>Creatina Pura 300g</h3>
+                <p>Força explosiva e recuperação muscular máxima.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20na%20Creatina%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+
+              <!-- ITEM 2 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">RECUPERAÇÃO</span>
+                <div class="card-img-wrap">
+                  <img src="https://darklabsuplementos.com.br/cdn/shop/files/bcaa-60caps-36g-dark-lab-1.png?v=1763989107" alt="BCAA 60 Cápsulas Dark Lab" loading="lazy">
+                </div>
+                <h3>BCAA 60 Cápsulas</h3>
+                <p>Aminoácidos essenciais para evitar fadiga pós-treino.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20BCAA%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+
+              <!-- ITEM 3 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">MASSA MAGRA</span>
+                <div class="card-img-wrap">
+                  <img src="https://darklabsuplementos.com.br/cdn/shop/files/proteina-isolada-pura-whey-low-carb-dark-lab-11_815fc809-a0fb-43cb-ad65-27d0feccccbf.png?v=1766496482" alt="100% Whey Protein Dark Lab" loading="lazy">
+                </div>
+                <h3>100% Whey Protein</h3>
+                <p>Alta concentração proteica com absorção rápida.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Whey%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+
+              <!-- ITEM 4 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">ENERGIA EXTREMA</span>
+                <div class="card-img-wrap">
+                  <img src="https://darklabsuplementos.com.br/cdn/shop/files/01_12.webp?v=1774278028" alt="Pré-Treino Venom Dark Lab" loading="lazy">
+                </div>
+                <h3>Pré-Treino Venom</h3>
+                <p>Foco mental, vasodilatação e intensidade máxima.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Pré-Treino%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+
+              <!-- ITEM 5 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">ALTA CONCENTRAÇÃO</span>
+                <div class="card-img-wrap">
+                  <img src="https://darklabsuplementos.com.br/cdn/shop/files/1_7fec3789-7848-4b27-b67a-218f2637f0dd.webp?v=1774277144" alt="Pré-Treino Venom Dark Lab" loading="lazy">
+                </div>
+                <h3>Magnéseio Inositol</h3>
+                <p>Regeneração Total, Alta performance e sono profundo.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Pré-Treino%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+
+              <!-- ITEM 6 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">GANHO DE PESO</span>
+                <div class="card-img-wrap">
+                  <img src="img/Hipercalorico_carrosel.png" alt="Pré-Treino Venom Dark Lab" loading="lazy">
+                </div>
+                <h3>Hipercalórico Premium</h3>
+                <p>Mais calorias, proteínas e energia para apoiar o ganho de peso.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Pré-Treino%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+
+              <!-- ITEM 7 -->
+              <article class="vitrine-card">
+                <span class="tag-destaque">FOCO MENTAL</span>
+                <div class="card-img-wrap">
+                  <img src="https://darklabsuplementos.com.br/cdn/shop/files/OMEGAPLUS60caps1.png?v=1761771561" alt="Pré-Treino Venom Dark Lab" loading="lazy">
+                </div>
+                <h3>Ômega 3 Plus</h3>
+                <p>Performance máxima, foco mental e recuperação muscular acelerada.</p>
+                <a href="https://wa.me/SEUNUMERO?text=Olá!%20Tenho%20interesse%20no%20Pré-Treino%20Dark%20Lab" target="_blank" class="btn-vitrine">Pedir agora</a>
+              </article>
+            </div>
+          </div>
+
+          <button class="carousel-btn next" id="btnNext" aria-label="Próximo produto">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
       </div>
-    </section> -->
+    </section>
 
     <section id="faq">
       <div class="container">
@@ -753,7 +838,75 @@
     document.querySelectorAll('#navlinks a').forEach(link => link.addEventListener('click', () => {
       document.getElementById('navlinks').classList.remove('show');
     }));
-    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const viewport = document.getElementById("carouselViewport");
+      const track = document.getElementById("carouselTrack");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const dotsWrap = document.getElementById("carouselDots");
+      if (!viewport || !track) return;
+
+      const cards = Array.from(track.children);
+
+      function getStep() {
+        const gap = parseFloat(getComputedStyle(track).gap) || 24;
+        return cards[0].getBoundingClientRect().width + gap;
+      }
+
+      function getMaxScroll() {
+        return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      }
+
+      function scrollNext() {
+        if (viewport.scrollLeft >= getMaxScroll() - 5) {
+          viewport.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          viewport.scrollBy({ left: getStep(), behavior: "smooth" });
+        }
+      }
+
+      function scrollPrev() {
+        if (viewport.scrollLeft <= 5) {
+          viewport.scrollTo({ left: getMaxScroll(), behavior: "smooth" });
+        } else {
+          viewport.scrollBy({ left: -getStep(), behavior: "smooth" });
+        }
+      }
+
+      if (btnNext) btnNext.addEventListener("click", scrollNext);
+      if (btnPrev) btnPrev.addEventListener("click", scrollPrev);
+
+      // Indicadores (bolinhas)
+      cards.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Ir para produto ${idx + 1}`);
+        dot.addEventListener("click", () => {
+          viewport.scrollTo({ left: idx * getStep(), behavior: "smooth" });
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.children);
+      viewport.addEventListener("scroll", () => {
+        const activeIdx = Math.min(
+          cards.length - 1,
+          Math.round(viewport.scrollLeft / getStep())
+        );
+        dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+      });
+
+      // Autoplay que pausa ao passar o mouse
+      let autoplay = setInterval(scrollNext, 2500);
+      viewport.addEventListener("mouseenter", () => clearInterval(autoplay));
+      viewport.addEventListener("mouseleave", () => {
+        autoplay = setInterval(scrollNext, 2500);
+      });
+    });
   </script>
 </body>
 </html>
